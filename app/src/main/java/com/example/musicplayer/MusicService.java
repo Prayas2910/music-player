@@ -16,11 +16,12 @@ import android.os.IBinder;
 import android.provider.MediaStore;
 import android.support.v4.media.session.MediaSessionCompat;
 import android.widget.Toast;
-
+import android.content.pm.ServiceInfo;
 import androidx.core.app.NotificationCompat;
 
 import java.io.IOException;
 import java.util.List;
+import java.util.Random;
 
 public class MusicService extends Service implements MediaPlayer.OnCompletionListener {
 
@@ -33,6 +34,10 @@ public class MusicService extends Service implements MediaPlayer.OnCompletionLis
     private final IBinder binder = new MusicBinder();
     private MediaSessionCompat mediaSession;
     private boolean isPlaying = false;
+    private boolean isShuffleOn = false;
+    private Random random;
+    private List<Song> originalSongList;
+    private int repeatMode = 0; // 0: no repeat, 1: repeat all, 2: repeat one
 
     public class MusicBinder extends Binder {
         MusicService getService() {
@@ -47,6 +52,7 @@ public class MusicService extends Service implements MediaPlayer.OnCompletionLis
         mediaPlayer.setOnCompletionListener(this);
         createNotificationChannel();
         setupMediaSession();
+        random = new Random();
     }
 
     @Override
@@ -154,10 +160,32 @@ public class MusicService extends Service implements MediaPlayer.OnCompletionLis
     }
 
     public void nextSong() {
-        if (songList != null && currentSongIndex < songList.size() - 1) {
-            currentSongIndex++;
+        if (songList != null) {
+            if (isShuffleOn) {
+                currentSongIndex = random.nextInt(songList.size());
+            } else if (currentSongIndex < songList.size() - 1) {
+                currentSongIndex++;
+            } else {
+                currentSongIndex = 0; // Loop back to first song
+            }
             playSongAt(currentSongIndex);
         }
+    }
+
+    public void toggleShuffle() {
+        isShuffleOn = !isShuffleOn;
+    }
+
+    public boolean isShuffleOn() {
+        return isShuffleOn;
+    }
+
+    public void toggleRepeat() {
+        repeatMode = (repeatMode + 1) % 3;
+    }
+
+    public int getRepeatMode() {
+        return repeatMode;
     }
 
     public void previousSong() {
@@ -198,15 +226,31 @@ public class MusicService extends Service implements MediaPlayer.OnCompletionLis
         }
     }
 
+    public void setVolume(float volume) {
+        if (mediaPlayer != null) {
+            mediaPlayer.setVolume(volume, volume);
+        }
+    }
+
     @Override
     public void onCompletion(MediaPlayer mp) {
-        if (songList != null && currentSongIndex < songList.size() - 1) {
-            currentSongIndex++;
+        if (repeatMode == 2) {
+            // Repeat one
             playSongAt(currentSongIndex);
-        } else {
-            isPlaying = false;
-            stopForeground(true);
-            stopSelf();
+        } else if (songList != null) {
+            if (repeatMode == 1) {
+                // Repeat all
+                currentSongIndex = (currentSongIndex + 1) % songList.size();
+                playSongAt(currentSongIndex);
+            } else if (currentSongIndex < songList.size() - 1) {
+                // No repeat, play next
+                currentSongIndex++;
+                playSongAt(currentSongIndex);
+            } else {
+                // End of playlist
+                stopForeground(true);
+                stopSelf();
+            }
         }
     }
 
@@ -257,7 +301,13 @@ public class MusicService extends Service implements MediaPlayer.OnCompletionLis
                     .setShowActionsInCompactView(0, 1, 2)
                     .setMediaSession(mediaSession.getSessionToken()));
 
-        startForeground(NOTIFICATION_ID, builder.build());
+        Notification notification = builder.build();
+
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+            startForeground(NOTIFICATION_ID, notification, ServiceInfo.FOREGROUND_SERVICE_TYPE_MEDIA_PLAYBACK);
+        } else {
+            startForeground(NOTIFICATION_ID, notification);
+        }
     }
 
     @Override

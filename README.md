@@ -11,6 +11,10 @@ A complete Android Music Player application built with Java and Gradle that allo
 - **Album Art**: Displays album artwork using Glide image loading library
 - **Modern UI**: Material Design components with clean, modern interface
 - **Permissions**: Proper handling of storage permissions for API 24-34
+- **Shuffle Mode**: Randomize song playback order with visual indicator
+- **Repeat Modes**: Three repeat options (No repeat, Repeat all, Repeat one)
+- **Volume Control**: Adjustable volume slider in player screen
+- **Song Search**: Search songs by title or artist name
 
 ## Technical Specifications
 
@@ -97,6 +101,13 @@ app/
 4. Use the mini player controls at the bottom or tap to open the full player
 5. Control playback with play/pause, next, and previous buttons
 6. Use the seek bar to jump to specific positions in the song
+7. **Shuffle Mode**: Tap the shuffle button to randomize playback order (button turns purple when active)
+8. **Repeat Modes**: Tap the repeat button to cycle through:
+   - No repeat (default)
+   - Repeat all (button turns blue)
+   - Repeat one (button turns green)
+9. **Volume Control**: Use the volume slider in the player screen to adjust volume
+10. **Search Songs**: Use the search bar to filter songs by title or artist name
 
 ## Build Instructions
 

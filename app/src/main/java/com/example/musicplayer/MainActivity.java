@@ -15,6 +15,7 @@ import android.os.Bundle;
 import android.os.IBinder;
 import android.provider.MediaStore;
 import android.view.View;
+import android.widget.EditText;
 import android.widget.ImageButton;
 import android.widget.ImageView;
 import android.widget.ProgressBar;
@@ -38,6 +39,8 @@ public class MainActivity extends AppCompatActivity {
     private ProgressBar progressBar;
     private SongAdapter songAdapter;
     private List<Song> songList;
+    private List<Song> filteredSongList;
+    private EditText searchEditText;
     private ImageView currentSongArt;
     private ImageButton btnPlayPause;
     private ImageButton btnNext;
@@ -82,6 +85,7 @@ public class MainActivity extends AppCompatActivity {
     private void initViews() {
         recyclerView = findViewById(R.id.recycler_view);
         progressBar = findViewById(R.id.progress_bar);
+        searchEditText = findViewById(R.id.search_edit_text);
         currentSongArt = findViewById(R.id.current_song_art);
         btnPlayPause = findViewById(R.id.btn_play_pause);
         btnNext = findViewById(R.id.btn_next);
@@ -112,11 +116,25 @@ public class MainActivity extends AppCompatActivity {
                 startActivity(intent);
             }
         });
+
+        searchEditText.addTextChangedListener(new android.text.TextWatcher() {
+            @Override
+            public void beforeTextChanged(CharSequence s, int start, int count, int after) {}
+
+            @Override
+            public void onTextChanged(CharSequence s, int start, int before, int count) {
+                filterSongs(s.toString());
+            }
+
+            @Override
+            public void afterTextChanged(android.text.Editable s) {}
+        });
     }
 
     private void setupRecyclerView() {
         songList = new ArrayList<>();
-        songAdapter = new SongAdapter(songList, this);
+        filteredSongList = new ArrayList<>();
+        songAdapter = new SongAdapter(filteredSongList, this);
         recyclerView.setLayoutManager(new LinearLayoutManager(this));
         recyclerView.setAdapter(songAdapter);
     }
@@ -134,6 +152,21 @@ public class MainActivity extends AppCompatActivity {
         } else {
             loadSongs();
         }
+    }
+
+    private void filterSongs(String query) {
+        filteredSongList.clear();
+        if (query.isEmpty()) {
+            filteredSongList.addAll(songList);
+        } else {
+            for (Song song : songList) {
+                if (song.getTitle().toLowerCase().contains(query.toLowerCase()) ||
+                    song.getArtist().toLowerCase().contains(query.toLowerCase())) {
+                    filteredSongList.add(song);
+                }
+            }
+        }
+        songAdapter.notifyDataSetChanged();
     }
 
     @Override
@@ -190,6 +223,7 @@ public class MainActivity extends AppCompatActivity {
             
             runOnUiThread(() -> {
                 songList.addAll(songs);
+                filteredSongList.addAll(songs);
                 songAdapter.notifyDataSetChanged();
                 progressBar.setVisibility(View.GONE);
                 

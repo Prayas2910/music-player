@@ -15,6 +15,9 @@
     <string name="no_song_playing">No song playing</string>
     <string name="play_pause">Play/Pause</string>
     <string name="previous_song">Previous Song</string>
+    <string name="repeat">Repeat</string>
+    <string name="search">Search songs</string>
+    <string name="shuffle">Shuffle</string>
     <string name="unknown_artist">Unknown Artist</string>
     <style name="Theme.MusicPlayer" parent="Theme.MaterialComponents.DayNight.DarkActionBar">
         <item name="colorPrimary">@color/primary_color</item>

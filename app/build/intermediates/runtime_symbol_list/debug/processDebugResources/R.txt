@@ -2977,7 +2977,12 @@ int drawable ic_next 0x7f070093
 int drawable ic_pause 0x7f070094
 int drawable ic_play 0x7f070095
 int drawable ic_previous 0x7f070096
+int drawable ic_repeat 0x7f0700e5
+int drawable ic_search 0x7f0700e6
 int drawable ic_search_black_24 0x7f070097
+int drawable ic_shuffle 0x7f0700e7
+int drawable ic_volume_high 0x7f0700e8
+int drawable ic_volume_low 0x7f0700e9
 int drawable m3_appbar_background 0x7f070098
 int drawable m3_avd_hide_password 0x7f070099
 int drawable m3_avd_show_password 0x7f07009a
@@ -3052,6 +3057,7 @@ int drawable notification_tile_bg 0x7f0700de
 int drawable notify_panel_notification_icon_bg 0x7f0700df
 int drawable play_button_background 0x7f0700e0
 int drawable rounded_background 0x7f0700e1
+int drawable search_background 0x7f0700ea
 int drawable test_level_drawable 0x7f0700e2
 int drawable tooltip_frame_dark 0x7f0700e3
 int drawable tooltip_frame_light 0x7f0700e4
@@ -3159,6 +3165,8 @@ int id bounceStart 0x7f080064
 int id btn_next 0x7f080065
 int id btn_play_pause 0x7f080066
 int id btn_previous 0x7f080067
+int id btn_repeat 0x7f08020a
+int id btn_shuffle 0x7f08020b
 int id buttonPanel 0x7f080068
 int id cache_measures 0x7f080069
 int id callMeasure 0x7f08006a
@@ -3455,6 +3463,7 @@ int id search_bar 0x7f08018c
 int id search_button 0x7f08018d
 int id search_close_btn 0x7f08018e
 int id search_edit_frame 0x7f08018f
+int id search_edit_text 0x7f08020c
 int id search_go_btn 0x7f080190
 int id search_mag_icon 0x7f080191
 int id search_plate 0x7f080192
@@ -3568,6 +3577,8 @@ int id view_tree_saved_state_registry_owner 0x7f0801fd
 int id view_tree_view_model_store_owner 0x7f0801fe
 int id visible 0x7f0801ff
 int id visible_removing_fragment_view_tag 0x7f080200
+int id volume_control 0x7f08020d
+int id volume_seek_bar 0x7f08020e
 int id west 0x7f080201
 int id withText 0x7f080202
 int id with_icon 0x7f080203
@@ -3938,10 +3949,13 @@ int string path_password_eye_mask_visible 0x7f0e0099
 int string path_password_strike_through 0x7f0e009a
 int string play_pause 0x7f0e009b
 int string previous_song 0x7f0e009c
+int string repeat 0x7f0e00a5
+int string search 0x7f0e00a6
 int string search_menu_title 0x7f0e009d
 int string searchbar_scrolling_view_behavior 0x7f0e009e
 int string searchview_clear_text_content_description 0x7f0e009f
 int string searchview_navigation_content_description 0x7f0e00a0
+int string shuffle 0x7f0e00a7
 int string side_sheet_accessibility_pane_title 0x7f0e00a1
 int string side_sheet_behavior 0x7f0e00a2
 int string status_bar_notification_info_overflow 0x7f0e00a3

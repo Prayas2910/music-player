@@ -2978,7 +2978,12 @@ drawable ic_next
 drawable ic_pause
 drawable ic_play
 drawable ic_previous
+drawable ic_repeat
+drawable ic_search
 drawable ic_search_black_24
+drawable ic_shuffle
+drawable ic_volume_high
+drawable ic_volume_low
 drawable m3_appbar_background
 drawable m3_avd_hide_password
 drawable m3_avd_show_password
@@ -3053,6 +3058,7 @@ drawable notification_tile_bg
 drawable notify_panel_notification_icon_bg
 drawable play_button_background
 drawable rounded_background
+drawable search_background
 drawable test_level_drawable
 drawable tooltip_frame_dark
 drawable tooltip_frame_light
@@ -3160,6 +3166,8 @@ id bounceStart
 id btn_next
 id btn_play_pause
 id btn_previous
+id btn_repeat
+id btn_shuffle
 id buttonPanel
 id cache_measures
 id callMeasure
@@ -3456,6 +3464,7 @@ id search_bar
 id search_button
 id search_close_btn
 id search_edit_frame
+id search_edit_text
 id search_go_btn
 id search_mag_icon
 id search_plate
@@ -3569,6 +3578,8 @@ id view_tree_saved_state_registry_owner
 id view_tree_view_model_store_owner
 id visible
 id visible_removing_fragment_view_tag
+id volume_control
+id volume_seek_bar
 id west
 id withText
 id with_icon
@@ -3939,10 +3950,13 @@ string path_password_eye_mask_visible
 string path_password_strike_through
 string play_pause
 string previous_song
+string repeat
+string search
 string search_menu_title
 string searchbar_scrolling_view_behavior
 string searchview_clear_text_content_description
 string searchview_navigation_content_description
+string shuffle
 string side_sheet_accessibility_pane_title
 string side_sheet_behavior
 string status_bar_notification_info_overflow

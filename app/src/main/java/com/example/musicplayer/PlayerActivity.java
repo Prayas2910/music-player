@@ -26,9 +26,12 @@ public class PlayerActivity extends AppCompatActivity {
     private TextView currentTime;
     private TextView totalTime;
     private SeekBar seekBar;
+    private SeekBar volumeSeekBar;
     private ImageButton btnPlayPause;
     private ImageButton btnPrevious;
     private ImageButton btnNext;
+    private ImageButton btnShuffle;
+    private ImageButton btnRepeat;
 
     private MusicService musicService;
     private boolean isBound = false;
@@ -70,9 +73,12 @@ public class PlayerActivity extends AppCompatActivity {
         currentTime = findViewById(R.id.current_time);
         totalTime = findViewById(R.id.total_time);
         seekBar = findViewById(R.id.seek_bar);
+        volumeSeekBar = findViewById(R.id.volume_seek_bar);
         btnPlayPause = findViewById(R.id.btn_play_pause);
         btnPrevious = findViewById(R.id.btn_previous);
         btnNext = findViewById(R.id.btn_next);
+        btnShuffle = findViewById(R.id.btn_shuffle);
+        btnRepeat = findViewById(R.id.btn_repeat);
 
         setSupportActionBar(findViewById(R.id.toolbar));
         if (getSupportActionBar() != null) {
@@ -108,6 +114,43 @@ public class PlayerActivity extends AppCompatActivity {
                 updateUI();
             }
         });
+
+        btnShuffle.setOnClickListener(v -> {
+            if (isBound && musicService != null) {
+                musicService.toggleShuffle();
+                updateShuffleButton();
+            }
+        });
+
+        btnRepeat.setOnClickListener(v -> {
+            if (isBound && musicService != null) {
+                musicService.toggleRepeat();
+                updateRepeatButton();
+            }
+        });
+    }
+
+    private void updateShuffleButton() {
+        if (isBound && musicService != null) {
+            if (musicService.isShuffleOn()) {
+                btnShuffle.setColorFilter(getResources().getColor(android.R.color.holo_purple));
+            } else {
+                btnShuffle.setColorFilter(null);
+            }
+        }
+    }
+
+    private void updateRepeatButton() {
+        if (isBound && musicService != null) {
+            int repeatMode = musicService.getRepeatMode();
+            if (repeatMode == 0) {
+                btnRepeat.setColorFilter(null);
+            } else if (repeatMode == 1) {
+                btnRepeat.setColorFilter(getResources().getColor(android.R.color.holo_blue_bright));
+            } else if (repeatMode == 2) {
+                btnRepeat.setColorFilter(getResources().getColor(android.R.color.holo_green_light));
+            }
+        }
     }
 
     private void setupSeekBar() {
@@ -116,6 +159,21 @@ public class PlayerActivity extends AppCompatActivity {
             public void onProgressChanged(SeekBar seekBar, int progress, boolean fromUser) {
                 if (fromUser && isBound && musicService != null) {
                     musicService.seekTo(progress);
+                }
+            }
+
+            @Override
+            public void onStartTrackingTouch(SeekBar seekBar) {}
+
+            @Override
+            public void onStopTrackingTouch(SeekBar seekBar) {}
+        });
+
+        volumeSeekBar.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() {
+            @Override
+            public void onProgressChanged(SeekBar seekBar, int progress, boolean fromUser) {
+                if (fromUser && isBound && musicService != null) {
+                    musicService.setVolume(progress / 100f);
                 }
             }
 
