@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:ns1="http://schemas.android.com/tools">
+    <color name="black">#FF000000</color>
+    <color name="player_background">#FF121212</color>
+    <color name="primary_color">#FF6200EE</color>
+    <color name="primary_dark_color">#FF3700B3</color>
+    <color name="purple_200">#FFBB86FC</color>
+    <color name="purple_500">#FF6200EE</color>
+    <color name="purple_700">#FF3700B3</color>
+    <color name="teal_200">#FF03DAC5</color>
+    <color name="teal_700">#FF018786</color>
+    <color name="white">#FFFFFFFF</color>
+    <string name="app_name">Music Player</string>
+    <string name="next_song">Next Song</string>
+    <string name="no_song_playing">No song playing</string>
+    <string name="play_pause">Play/Pause</string>
+    <string name="previous_song">Previous Song</string>
+    <string name="unknown_artist">Unknown Artist</string>
+    <style name="Theme.MusicPlayer" parent="Theme.MaterialComponents.DayNight.DarkActionBar">
+        <item name="colorPrimary">@color/primary_color</item>
+        <item name="colorPrimaryDark">@color/primary_dark_color</item>
+        <item name="colorAccent">@color/primary_color</item>
+        <item name="android:statusBarColor" ns1:targetApi="l">@color/primary_dark_color</item>
+    </style>
+    <style name="Theme.MusicPlayer.NoActionBar" parent="Theme.MusicPlayer">
+        <item name="windowActionBar">false</item>
+        <item name="windowNoTitle">true</item>
+    </style>
+</resources>

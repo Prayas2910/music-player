@@ -1,0 +1,14 @@
+buildscript {
+    repositories {        google()
+        mavenCentral()
+    }
+    dependencies {
+        classpath 'com.android.tools.build:gradle:8.13.2'
+    }
+}
+
+// DELETE THE allprojects { ... } BLOCK THAT WAS HERE
+
+task clean(type: Delete) {
+    delete rootProject.buildDir
+}

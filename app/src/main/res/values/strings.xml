@@ -1,0 +1,8 @@
+<resources>
+    <string name="app_name">Music Player</string>
+    <string name="no_song_playing">No song playing</string>
+    <string name="unknown_artist">Unknown Artist</string>
+    <string name="play_pause">Play/Pause</string>
+    <string name="next_song">Next Song</string>
+    <string name="previous_song">Previous Song</string>
+</resources>
